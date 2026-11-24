@@ -116,3 +116,7 @@ Nenhum dos quatro Coletores usa perks vanilla para progressão, autorização ou
 ## Estado
 
 Esta etapa é documental. A presença destes arquivos **não significa que as capabilities de world interaction, inventory transaction, animação ou persistência estejam implementadas**.
+
+### Implementação no servidor oficial
+
+- **Servidor oficial v0.47.0 (23/11/2026):** ferramenta do Fazendeiro = forcado vanilla (Pitchfork001/002) em vez de Enxada; 13 fazendas com `FarmSiteDefinition` por raio e pools fixa/regional/rotação/importação em `farm-pools.json` (posse por Hold, adaptador dinâmico); animações de picareta, ajoelhar e `IdleHoe`. Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).

@@ -103,3 +103,7 @@ Este módulo não possui:
 ## Estado
 
 Documentação de planejamento. Nenhuma capability de crafting é declarada implementada por estes arquivos.
+
+### Implementação no servidor oficial
+
+- **Servidor oficial v0.47.0 (23/11/2026):** Forja e Curtume compartilhados por Ferreiro/Artífice/Alfaiate/Curtidor abrem a oficina inteira da profissão do jogador (diverge de `WORKSTATION_AUTHORIZATION_AND_RECIPE_VISIBILITY.md`); fundição do Minerador como serviço próprio, 3 de cada minério por lingote. Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).

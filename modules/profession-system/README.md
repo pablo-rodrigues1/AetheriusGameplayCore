@@ -90,3 +90,7 @@ Perks vanilla de Smithing ou equivalentes não substituem esses gates e não con
 ## Estado
 
 Esta etapa é **documental**. Nenhuma implementação funcional é declarada pronta por estes arquivos.
+
+### Implementação no servidor oficial
+
+- **Servidor oficial v0.47.0 (23/11/2026):** troca de profissão pelo jogador permitida (zera XP e grau; recusada com carreira suspensa) e Encantador atribuível pela staff com a seleção fechada. Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).

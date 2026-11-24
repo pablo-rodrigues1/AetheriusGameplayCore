@@ -354,3 +354,7 @@ Ainda precisarão ser especificados posteriormente:
 - invalidação/revisão do snapshot do DamageSystem após sucesso/falha de refino.
 
 Esses pontos não devem ser considerados definidos por este documento.
+
+### Implementação no servidor oficial
+
+- **Servidor oficial v0.47.0 (23/11/2026):** o refino implementado segue §7–§10; acesso restrito a Ferreiro/Curtidor (conferido ao ativar e ao iniciar). Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).

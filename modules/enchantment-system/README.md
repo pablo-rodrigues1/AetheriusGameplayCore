@@ -69,3 +69,7 @@ Esse planejamento futuro deverá definir formalmente:
 - compatibilidade com a load order.
 
 Até lá, este módulo funciona apenas como **placeholder documental de feature futura**.
+
+### Implementação no servidor oficial
+
+- **Servidor oficial v0.47.0 (23/11/2026):** a mesa de encantamento vanilla passou a ser exclusiva do Encantador (profissão atribuída pela staff). O sistema de encantamento em si continua não definido. Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).
