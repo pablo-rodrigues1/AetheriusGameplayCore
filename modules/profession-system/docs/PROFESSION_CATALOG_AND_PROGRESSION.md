@@ -52,7 +52,7 @@ O `gathering-system` executa a interação. O `profession-system` apenas fornece
 
 ### Ferramenta
 
-**Enxada / Hoe**.
+**Forcado** (`Pitchfork001/002`). A especificação original pedia Enxada/Hoe; desde o servidor oficial v0.47.0 a ferramenta é o forcado vanilla.
 
 Sem a ferramenta exigida, a ação é recusada sem XP e sem consumo de Vigor.
 
@@ -277,7 +277,7 @@ Escopo conceitual:
 
 | Rank | Desbloqueios / efeitos |
 |---|---|
-| Novato | Enxadas, Lanternas, Tochas, Bandanas/Máscaras aplicáveis e Bolsas/Satchels |
+| Novato | Forcados, Picaretas (também no Ferreiro), Lanternas, Tochas, Bandanas/Máscaras aplicáveis e Bolsas/Satchels |
 | Aprendiz | Mochilas, Anéis, Utensílios de Cozinha, soul gems preenchidas Petty/Lesser |
 | Adepto | Colares, Amuletos, Brasões/Insígnias, soul gems preenchidas Common/Greater |
 | Especialista | Tiaras e soul gems preenchidas Grand |
@@ -496,7 +496,7 @@ Essa matriz representa design econômico. Não implica transferência automátic
 |---|---|
 | Mineração | Picareta |
 | Herbalismo | Bolsa/Satchel |
-| Fazenda | Enxada/Hoe |
+| Fazenda | Forcado (`Pitchfork001/002`) |
 | Caça | nenhum item profissional adicional |
 
 As ferramentas são validadas pelo `gathering-system` via inventário autoritativo.

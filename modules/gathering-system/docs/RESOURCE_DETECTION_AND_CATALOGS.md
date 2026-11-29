@@ -300,7 +300,7 @@ Ferramentas:
 ```text
 mining -> Pickaxe
 herbalism -> Satchel/Bag
-farming -> Hoe
+farming -> Pitchfork (Pitchfork001/002; antes Hoe)
 hunting -> none
 ```
 

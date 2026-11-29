@@ -121,7 +121,7 @@ A Skooma é uma exceção econômica: embora seja conteúdo ilegal de Mestre, n�
 
 | Rank | Conteúdo |
 |---|---|
-| Novato | Enxadas, Lanternas, Tochas, Masks/Bandanas aplicáveis, Bolsas/Satchels |
+| Novato | Forcados, Picaretas (também no Ferreiro), Lanternas, Tochas, Masks/Bandanas aplicáveis, Bolsas/Satchels |
 | Aprendiz | Mochilas, Anéis, Utensílios, filled Petty/Lesser soul gems |
 | Adepto | Colares, Amuletos, Brasões/Insígnias, filled Common/Greater soul gems |
 | Especialista | Tiaras, filled Grand soul gems |

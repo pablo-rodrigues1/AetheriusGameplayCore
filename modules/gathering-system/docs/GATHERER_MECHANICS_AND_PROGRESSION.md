@@ -366,11 +366,11 @@ Cada fazenda possui:
 
 Ao usar o marker/ponto de interação:
 
-1. validar Enxada/Hoe;
+1. validar o forcado (`Pitchfork001/002`; a especificação original dizia Enxada/Hoe, substituída na v0.47.0);
 2. validar rank;
 3. validar ciclo ativo;
 4. abrir CEF;
-5. iniciar animação de enxada;
+5. iniciar a animação de cultivo (`IdleHoe`);
 6. executar 60 s;
 7. resolver rolls;
 8. conceder items;

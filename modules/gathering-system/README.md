@@ -77,7 +77,7 @@ Uma coleta Novato realizada por personagem especializado em outra profissão pod
 |---|---|
 | Mineração | Picareta |
 | Herbalismo | Bolsa/Satchel |
-| Fazenda | Enxada/Hoe |
+| Fazenda | Forcado (`Pitchfork001/002`; substitui a Enxada/Hoe desde a v0.47.0) |
 | Caça | nenhum item profissional adicional |
 
 A validação de posse do item usa inventário autoritativo. O cliente não declara que possui a ferramenta.
@@ -120,3 +120,4 @@ Esta etapa é documental. A presença destes arquivos **não significa que as ca
 ### Implementação no servidor oficial
 
 - **Servidor oficial v0.47.0 (23/11/2026):** ferramenta do Fazendeiro = forcado vanilla (Pitchfork001/002) em vez de Enxada; 13 fazendas com `FarmSiteDefinition` por raio e pools fixa/regional/rotação/importação em `farm-pools.json` (posse por Hold, adaptador dinâmico); animações de picareta, ajoelhar e `IdleHoe`. Ver [PROFISSOES_SERVIDOR_V0.47.0.md](../../docs/mechanics/PROFISSOES_SERVIDOR_V0.47.0.md).
+- **Northstar, servidor local de teste (28–29/11/2026):** Herbalista governa 107 plantas botânicas (60 s agachado, distância 300, estoque 1 por planta, recarga 72 h, bolsa `ARMOAlchSatchelLight`); trigo, produtos animais e maços pendurados ficam vanilla. Picaretas nórdicas do Dragonborn (só Ferreiro Mestre) aceitas como ferramenta de mineração. Carvão do Novato é a fonte do preparo do Artífice. Ver [NORTHSTAR.md](../../docs/ui-integration/NORTHSTAR.md).
