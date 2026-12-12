@@ -1,0 +1,320 @@
+{
+  "flow": "F.animarium",
+  "simVersion": 5,
+  "description": "Fluxo F — Pedra da Alma no Animarium (entrada unica P13, tamanho pelos sais limitado pelo rank P5/P13)",
+  "minRealMs": 150000,
+  "animarium": true,
+  "physical": {
+    "metal": 3,
+    "zones": 1,
+    "work": 6,
+    "flags": 48,
+    "massG": 400,
+    "charcoal": 30,
+    "salts": [
+      5,
+      5,
+      5
+    ]
+  },
+  "rules": [
+    {
+      "id": "product_mold",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "hint": "fusao.parcial",
+      "terminal": true
+    },
+    {
+      "id": "bottle_empty",
+      "type": "forbid",
+      "event": "Break",
+      "where": {
+        "cloudy": 1
+      },
+      "max": 0,
+      "hint": "garrafa.cheia",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_hand_cut",
+      "type": "forbid",
+      "event": "HandCut",
+      "max": 0,
+      "hint": "mao.vidro",
+      "priority": 2,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "lit_smelter",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 1
+      },
+      "hint": "fogo.apagado",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_without_mold",
+      "type": "forbid",
+      "event": "PourNoMold",
+      "max": 0,
+      "hint": "molde.ausente",
+      "priority": 5,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "mold_before_pour",
+      "type": "before",
+      "a": {
+        "event": "MoldMove",
+        "where": {
+          "mold": 3,
+          "loc": 4
+        }
+      },
+      "b": {
+        "event": "Pour",
+        "where": {
+          "mold": 3
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 6,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_partial",
+      "type": "forbid",
+      "event": "PourPartial",
+      "max": 0,
+      "hint": "fusao.parcial",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "pour_full",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "cond": {
+        "meltFrac": {
+          "eq": 1000
+        }
+      },
+      "hint": "fusao.parcial",
+      "priority": 8,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "demold_ok",
+      "type": "require",
+      "event": "Demold",
+      "cond": {
+        "result": {
+          "eq": 0
+        }
+      },
+      "hint": "desenforma",
+      "priority": 9,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_quench",
+      "type": "forbid",
+      "event": "Quench",
+      "max": 0,
+      "hint": "vidro.agua",
+      "priority": 10,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "not_burnt",
+      "type": "forbid",
+      "event": "Burnt",
+      "max": 0,
+      "hint": "metal.queimado",
+      "priority": 11,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "vessel_shaped",
+      "type": "final",
+      "field": "shapeMin",
+      "eq": 1000,
+      "hint": "ponta.difusa",
+      "priority": 12,
+      "terminal": true
+    },
+    {
+      "id": "not_cracked",
+      "type": "final",
+      "field": "crack",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "vidro.agua",
+      "priority": 13,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "vessel_warm",
+      "type": "require",
+      "event": "VesselInsert",
+      "cond": {
+        "T": {
+          "max": 300
+        }
+      },
+      "hint": "calice.quente",
+      "priority": 14,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "vessel_crack_hot",
+      "type": "forbid",
+      "event": "VesselCrack",
+      "where": {
+        "reason": 0
+      },
+      "max": 0,
+      "hint": "calice.quente",
+      "priority": 15,
+      "terminal": true
+    },
+    {
+      "id": "vessel_seated",
+      "type": "require",
+      "event": "VesselSeated",
+      "hint": "calice.assento",
+      "priority": 16,
+      "terminal": true
+    },
+    {
+      "id": "lit_animarium",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 2
+      },
+      "hint": "fogo.apagado",
+      "priority": 17,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "salts_one_by_one",
+      "type": "forbid",
+      "event": "SaltsTogether",
+      "max": 0,
+      "hint": "sais.juntos",
+      "priority": 18,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_decant",
+      "type": "forbid",
+      "event": "Decant",
+      "max": 0,
+      "hint": "decantou",
+      "priority": 19,
+      "terminal": true
+    },
+    {
+      "id": "vessel_crack_pressure",
+      "type": "forbid",
+      "event": "VesselCrack",
+      "where": {
+        "reason": 1
+      },
+      "max": 0,
+      "hint": "pressao",
+      "priority": 20,
+      "terminal": true
+    },
+    {
+      "id": "sealed",
+      "type": "require",
+      "event": "Sealed",
+      "perfectCond": {
+        "avgStab": {
+          "min": 900
+        },
+        "emberMin": {
+          "min": 120
+        },
+        "conjTicks": {
+          "max": 1200
+        }
+      },
+      "hint": "zenite.cedo",
+      "priority": 21,
+      "terminal": true
+    },
+    {
+      "id": "harvested",
+      "type": "require",
+      "event": "Harvest",
+      "after": "Sealed",
+      "cond": {
+        "n": {
+          "min": 1
+        }
+      },
+      "hint": "zenite.cedo",
+      "priority": 22,
+      "terminal": true
+    },
+    {
+      "id": "perf_no_zenite_early",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "ZeniteEarly",
+      "max": 0
+    },
+    {
+      "id": "perf_no_anim_fire_out",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "FireOut",
+      "where": {
+        "fire": 2
+      },
+      "max": 0
+    },
+    {
+      "id": "perf_not_capped_by_rank",
+      "type": "final",
+      "severity": "perfect",
+      "field": "animariumCapped",
+      "eq": 0
+    },
+    {
+      "id": "perf_salts_balanced",
+      "type": "final",
+      "severity": "perfect",
+      "field": "animariumBalanced",
+      "eq": 1
+    }
+  ]
+}

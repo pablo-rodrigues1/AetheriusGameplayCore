@@ -1,0 +1,11 @@
+{
+  "name": "@aetherius/crafting-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "v3/index.cjs",
+  "scripts": {
+    "build": "node v3/build.cjs",
+    "test": "node --test \"v3/**/*.test.cjs\""
+  }
+}

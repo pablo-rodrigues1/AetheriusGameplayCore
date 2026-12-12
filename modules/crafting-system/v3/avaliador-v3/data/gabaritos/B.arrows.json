@@ -1,0 +1,231 @@
+{
+  "flow": "B.arrows",
+  "simVersion": 5,
+  "description": "Fluxo B — Flechas e virotes (molde Geral, 20 pontas simuladas, hastes cortadas, encaixe; penas no conjunto visual; rendimento do catálogo)",
+  "minRealMs": 60000,
+  "physical": {
+    "metal": 0,
+    "zones": 20,
+    "work": 1,
+    "flags": 3,
+    "massG": 200,
+    "charcoal": 20,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "product_mold",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "hint": "fusao.parcial",
+      "terminal": true
+    },
+    {
+      "id": "lit",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 1
+      },
+      "hint": "fogo.apagado",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_without_mold",
+      "type": "forbid",
+      "event": "PourNoMold",
+      "max": 0,
+      "hint": "molde.ausente",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "mold_before_pour",
+      "type": "before",
+      "a": {
+        "event": "MoldMove",
+        "where": {
+          "mold": 3,
+          "loc": 4
+        }
+      },
+      "b": {
+        "event": "Pour",
+        "where": {
+          "mold": 3
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_partial",
+      "type": "forbid",
+      "event": "PourPartial",
+      "max": 0,
+      "hint": "fusao.parcial",
+      "priority": 5,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "pour_full",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "cond": {
+        "meltFrac": {
+          "eq": 1000
+        }
+      },
+      "hint": "fusao.parcial",
+      "priority": 6,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "demold_ok",
+      "type": "require",
+      "event": "Demold",
+      "cond": {
+        "result": {
+          "eq": 0
+        }
+      },
+      "perfectCond": {
+        "solid": {
+          "eq": 1000
+        },
+        "ticks": {
+          "max": 20
+        }
+      },
+      "hint": "desenforma",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_quench",
+      "type": "forbid",
+      "event": "Quench",
+      "max": 0,
+      "hint": "agua.fina",
+      "priority": 8,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_strong",
+      "type": "forbid",
+      "event": "StrongStrike",
+      "max": 0,
+      "hint": "golpe.forte.ponta",
+      "priority": 9,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "not_cracked",
+      "type": "final",
+      "field": "crack",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "agua.fina",
+      "priority": 10,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "all_tips",
+      "type": "final",
+      "field": "shapeMin",
+      "eq": 1000,
+      "hint": "ponta.difusa",
+      "priority": 11,
+      "terminal": true
+    },
+    {
+      "id": "shafts_before_attach",
+      "type": "before",
+      "a": "ShaftsCut",
+      "b": "HeadsAttached",
+      "hint": "hastes.sem.corte",
+      "priority": 12,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "heads_attached",
+      "type": "require",
+      "event": "HeadsAttached",
+      "cond": {
+        "shaftsCut": {
+          "eq": 1
+        }
+      },
+      "hint": "hastes.sem.corte",
+      "priority": 13,
+      "terminal": true
+    },
+    {
+      "id": "perf_exact_20_light",
+      "type": "count",
+      "severity": "perfect",
+      "event": "Strike",
+      "where": {
+        "force": 0,
+        "result": 0
+      },
+      "min": 20,
+      "max": 20
+    },
+    {
+      "id": "perf_all_strikes_light",
+      "type": "every",
+      "severity": "perfect",
+      "event": "Strike",
+      "requireNonEmpty": true,
+      "cond": {
+        "force": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "id": "perf_no_off",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "OffStrike",
+      "max": 0
+    },
+    {
+      "id": "perf_no_over",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "OverStrike",
+      "max": 0
+    },
+    {
+      "id": "perf_zero_deform",
+      "type": "final",
+      "severity": "perfect",
+      "field": "deform",
+      "eq": 0
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "hints": {
+    "mao.vidro": [
+      "O vidro partido corta quem o despreza.",
+      "Cacos frios ainda guardam dentes.",
+      "Mãos nuas não recolhem estilhaços sem sangrar."
+    ],
+    "fogo.apagado": [
+      "Brasas mortas não ensinam o metal a ceder.",
+      "Sem chama viva, a obra permanece surda.",
+      "O carvão em silêncio nada desperta."
+    ],
+    "fogo.fraco": [
+      "Um fogo que não respira não chega à cor que procuras.",
+      "Brasas preguiçosas apenas aquecem a superfície.",
+      "O sopro ausente deixa o calor pela metade."
+    ],
+    "ferro.frio": [
+      "O ferro lembra do frio que o feriu.",
+      "Bater no metal surdo só acorda fissuras.",
+      "O metal ainda não estava pronto para ouvir o martelo."
+    ],
+    "ferro.pressa": [
+      "Uma forma nasce de muitas visitas ao fogo, não de uma só.",
+      "A pressa encurta o caminho e encurta a obra.",
+      "O ferro exige paciência entre cada retorno ao calor."
+    ],
+    "golpe.errante": [
+      "O martelo que erra o lugar fere a peça inteira.",
+      "A força fora do ponto entorta o que já estava reto.",
+      "Cada pancada descuidada deixa uma cicatriz."
+    ],
+    "ponta.difusa": [
+      "A força espalhada não faz ponta.",
+      "A forma ainda não encontrou seus contornos.",
+      "Uma peça inacabada não sustenta o próprio uso."
+    ],
+    "forma.sem.medida": [
+      "Quem não mede a forma, mede o fracasso.",
+      "Sem conferir o contorno, o olho engana a mão.",
+      "A peça seguiu adiante sem provar seu feitio."
+    ],
+    "tempera": [
+      "O banho certo pede a cor certa.",
+      "A água responde conforme o brilho que recebe.",
+      "Nem cedo nem tarde: o instante do banho decide o aço."
+    ],
+    "cabo.cedo": [
+      "A madeira não suporta o que ainda arde.",
+      "O cabo foi chamado antes da hora.",
+      "O calor restante rejeita a madeira."
+    ],
+    "cabo.solto": [
+      "O que não é preso, foge.",
+      "A peça e o cabo ainda não se tornaram um só.",
+      "Sem firmeza no encaixe, o trabalho se desfaz."
+    ],
+    "fusao.parcial": [
+      "Metal que ainda lembra a barra não aceita o molde.",
+      "O que não correu inteiro falha ao preencher a forma.",
+      "A pressa verteu caroços onde deveria correr fogo líquido."
+    ],
+    "molde.ausente": [
+      "O que é líquido precisa de casa antes de sair.",
+      "Faltou leito preparado antes do passo decisivo.",
+      "Sem o molde certo à mão, a forma se perde no ar."
+    ],
+    "agua.fina": [
+      "O que é fino teme o banho.",
+      "A água fria estala aquilo que é delgado demais.",
+      "Nem todo metal agradece o choque do balde."
+    ],
+    "golpe.forte.ponta": [
+      "A ponta pede um beijo, não um soco.",
+      "Peso demais esmaga o que deveria apenas afiar.",
+      "A mão pesada destrói o fio delicado."
+    ],
+    "hastes.sem.corte": [
+      "Pontas sem corpo não encontram voo.",
+      "A madeira ainda não estava pronta para receber o ferro.",
+      "Faltou preparo antes de unir as partes."
+    ],
+    "tocha.cabo": [
+      "A haste ainda crua não segura o que a veste.",
+      "O cabo pediu cuidado antes de receber o pó.",
+      "A madeira mal preparada recusa a chama."
+    ],
+    "tocha.queimada": [
+      "Quem demora no fogo vira fogo.",
+      "O calor voraz devorou a obra antes de ela servir.",
+      "Chama demais consome o que deveria apenas firmar."
+    ],
+    "tocha.grossa": [
+      "A pedra inteira não abraça a madeira.",
+      "Grãos pesados caem antes de pegar corpo.",
+      "O carvão ainda guardava arestas grandes demais."
+    ],
+    "metal.queimado": [
+      "O brilho branco é o último que o metal dá.",
+      "Calor em excesso roubou a alma da peça.",
+      "O metal passou do ponto e não volta mais."
+    ],
+    "joia.agua": [
+      "Água não é amiga do que é delicado.",
+      "O choque frio rompe o trabalho fino.",
+      "A peça delicada não perdoa o banho súbito."
+    ],
+    "desenforma": [
+      "Cedo, ele ainda é líquido de coração; tarde, ele se casa com o molde.",
+      "O molde devolve inteiro apenas a quem espera o instante exato.",
+      "A saída fora de hora machucou a fundição."
+    ],
+    "joia.acabamento": [
+      "O metal ainda guarda rebarbas e opacidade.",
+      "Uma obra fina exige paciência no último toque.",
+      "Sem polir a aspereza, o brilho não desperta."
+    ],
+    "gema.forca": [
+      "A pedra preciosa não perdoa a mão pesada.",
+      "O engaste pede sutileza, nunca violência.",
+      "A gema ainda não repousa firme em seu berço."
+    ],
+    "corte.torto": [
+      "A lâmina que ignora o molde corta a si mesma.",
+      "O corte vagou longe demais do contorno.",
+      "Um traço hesitante enfraquece a costura inteira."
+    ],
+    "couro.cru": [
+      "O couro que não foi chamado a se esticar se rasga ao ser chamado a costurar.",
+      "A pele rígida não cede à agulha sem rasgar.",
+      "Faltou amaciar e tensionar antes dos pontos."
+    ],
+    "costura.ordem": [
+      "Primeiro se fecha a casa, depois se põem as portas.",
+      "Os pontos correram na ordem errada.",
+      "A estrutura pediu firmeza antes dos detalhes externos."
+    ],
+    "fivela.tarde": [
+      "O ferro deve chegar antes do último ponto.",
+      "A peça metálica não estava pronta quando a montagem pediu por ela.",
+      "Faltou concluir o metal antes de fechar a peça."
+    ],
+    "garrafa.cheia": [
+      "O vidro afogado nunca fica claro.",
+      "O líquido deixado dentro turvou os estilhaços.",
+      "Nada limpo nasce de vidro quebrado às pressas e molhado."
+    ],
+    "vidro.agua": [
+      "O vidro que nasce do fogo morre na água.",
+      "O choque frio estilhaça a transparência.",
+      "Vidro quente só confia no ar para repousar."
+    ],
+    "calice.quente": [
+      "O cálice ainda em febre não suporta o abraço.",
+      "Quente demais, o vidro cede ao aperto da base.",
+      "Faltou deixar a febre baixar antes do encaixe."
+    ],
+    "calice.assento": [
+      "O recipiente vacila quando a base não o acolhe direito.",
+      "Sem assento firme, nada se sustenta no alto.",
+      "O encaixe na base ficou fora de prumo."
+    ],
+    "sais.juntos": [
+      "Os sais não gostam de chegar de mãos dadas.",
+      "Misturados no mesmo instante, os elementos se repelem.",
+      "Cada essência exige seu próprio momento para entrar."
+    ],
+    "decantou": [
+      "Sem chama embaixo, a essência dorme no fundo.",
+      "Quando o calor se apaga, a conjunção se desfaz em silêncio.",
+      "O fogo faltou no meio do equilíbrio."
+    ],
+    "pressao": [
+      "Quando o fogo vence o gelo, o vidro grita.",
+      "O desequilíbrio ergueu pressão demais contra as paredes.",
+      "Calor sem freio partiu o recipiente por dentro."
+    ],
+    "zenite.cedo": [
+      "Não se sela o que ainda gira.",
+      "O fecho foi tocado antes de a essência aquietar.",
+      "Sem calma plena e colheita, a pedra não nasce."
+    ],
+    "cozinha.produto": [
+      "A travessa contou outra história que a receita."
+    ],
+    "alfaiate.produto": [
+      "A peça pronta não acompanha o desenho da encomenda."
+    ],
+    "generica": [
+      "O ofício guardou o segredo desta vez.",
+      "Algo escapou à atenção das mãos nesta tentativa.",
+      "A bancada silencia; tente observar melhor cada sinal."
+    ]
+  }
+}
