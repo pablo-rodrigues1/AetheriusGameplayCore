@@ -1,0 +1,119 @@
+{
+  "flow": "E.sewing_plain",
+  "simVersion": 5,
+  "description": "Fluxo E — Costura sem Fivela (bolsas de linho/couro, mascaras)",
+  "minRealMs": 60000,
+  "physical": {
+    "metal": 0,
+    "zones": 1,
+    "work": 1,
+    "flags": 320,
+    "massG": 1,
+    "charcoal": 0,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "mold_for_cut",
+      "type": "require",
+      "event": "CutBegin",
+      "cond": {
+        "moldOk": {
+          "eq": 1
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cut_coverage",
+      "type": "require",
+      "event": "Cut",
+      "cond": {
+        "moldOk": {
+          "eq": 1
+        },
+        "coverage": {
+          "min": 700
+        }
+      },
+      "perfectCond": {
+        "coverage": {
+          "min": 920
+        },
+        "off": {
+          "eq": 0
+        }
+      },
+      "hint": "corte.torto",
+      "priority": 2,
+      "terminal": true
+    },
+    {
+      "id": "stretch_before_stitch",
+      "type": "before",
+      "a": "StretchDone",
+      "b": "StitchEdge",
+      "hint": "couro.cru",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_tear",
+      "type": "forbid",
+      "event": "StitchTear",
+      "max": 0,
+      "hint": "couro.cru",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "sewing_distinct_parts",
+      "type": "sewing",
+      "event": "StitchEdge",
+      "hint": "costura.ordem",
+      "priority": 5,
+      "terminal": true
+    },
+    {
+      "id": "stitch_order",
+      "type": "before",
+      "mode": "all_before_first",
+      "a": {
+        "event": "StitchEdge",
+        "where": {
+          "part": {
+            "max": 1
+          }
+        }
+      },
+      "b": {
+        "event": "StitchEdge",
+        "where": {
+          "part": {
+            "min": 2
+          }
+        }
+      },
+      "hint": "costura.ordem",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "perf_no_stitch_repeat",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "StitchRepeat",
+      "max": 0
+    }
+  ]
+}

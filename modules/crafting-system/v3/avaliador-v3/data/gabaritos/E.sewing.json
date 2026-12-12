@@ -1,0 +1,294 @@
+{
+  "flow": "E.sewing",
+  "simVersion": 5,
+  "description": "Fluxo E — Costura com Fivela (molde Mochila, corte >=70%, esticar, bordas/forro antes de alcas/abas, fivela fundida sem agua antes de montar)",
+  "minRealMs": 60000,
+  "physical": {
+    "metal": 0,
+    "zones": 1,
+    "work": 2,
+    "flags": 65,
+    "massG": 100,
+    "charcoal": 20,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "product_mold",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "hint": "fusao.parcial",
+      "terminal": true
+    },
+    {
+      "id": "mold_for_cut",
+      "type": "require",
+      "event": "CutBegin",
+      "cond": {
+        "moldOk": {
+          "eq": 1
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cut_coverage",
+      "type": "require",
+      "event": "Cut",
+      "cond": {
+        "moldOk": {
+          "eq": 1
+        },
+        "coverage": {
+          "min": 700
+        }
+      },
+      "perfectCond": {
+        "coverage": {
+          "min": 920
+        },
+        "off": {
+          "eq": 0
+        }
+      },
+      "hint": "corte.torto",
+      "priority": 2,
+      "terminal": true
+    },
+    {
+      "id": "stretch_before_stitch",
+      "type": "before",
+      "a": "StretchDone",
+      "b": "StitchEdge",
+      "hint": "couro.cru",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_tear",
+      "type": "forbid",
+      "event": "StitchTear",
+      "max": 0,
+      "hint": "couro.cru",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "sewing_distinct_parts",
+      "type": "sewing",
+      "event": "StitchEdge",
+      "hint": "costura.ordem",
+      "priority": 5,
+      "terminal": true
+    },
+    {
+      "id": "stitch_order",
+      "type": "before",
+      "mode": "all_before_first",
+      "a": {
+        "event": "StitchEdge",
+        "where": {
+          "part": {
+            "max": 1
+          }
+        }
+      },
+      "b": {
+        "event": "StitchEdge",
+        "where": {
+          "part": {
+            "min": 2
+          }
+        }
+      },
+      "hint": "costura.ordem",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_lit",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 1
+      },
+      "hint": "fogo.apagado",
+      "priority": 8,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_no_mold_pour",
+      "type": "forbid",
+      "event": "PourNoMold",
+      "max": 0,
+      "hint": "molde.ausente",
+      "priority": 10,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_mold",
+      "type": "before",
+      "a": {
+        "event": "MoldMove",
+        "where": {
+          "mold": 3,
+          "loc": 4
+        }
+      },
+      "b": {
+        "event": "Pour",
+        "where": {
+          "mold": 3
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 11,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_no_pour_partial",
+      "type": "forbid",
+      "event": "PourPartial",
+      "max": 0,
+      "hint": "fusao.parcial",
+      "priority": 12,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_pour",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 3
+      },
+      "cond": {
+        "meltFrac": {
+          "eq": 1000
+        }
+      },
+      "hint": "fusao.parcial",
+      "priority": 13,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_demold",
+      "type": "require",
+      "event": "Demold",
+      "cond": {
+        "result": {
+          "eq": 0
+        }
+      },
+      "perfectCond": {
+        "solid": {
+          "eq": 1000
+        },
+        "ticks": {
+          "max": 15
+        }
+      },
+      "hint": "desenforma",
+      "priority": 14,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_no_quench",
+      "type": "forbid",
+      "event": "Quench",
+      "max": 0,
+      "hint": "agua.fina",
+      "priority": 15,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_not_cracked",
+      "type": "final",
+      "field": "crack",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "agua.fina",
+      "priority": 16,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_demold_before_assemble",
+      "type": "before",
+      "a": "Demold",
+      "b": "Assemble",
+      "hint": "fivela.tarde",
+      "priority": 17,
+      "terminal": true
+    },
+    {
+      "id": "buckle_assemble",
+      "type": "require",
+      "event": "Assemble",
+      "cond": {
+        "buckleReady": {
+          "eq": 1
+        }
+      },
+      "hint": "fivela.tarde",
+      "priority": 18,
+      "terminal": true
+    },
+    {
+      "id": "buckle_fix",
+      "type": "require",
+      "event": "BuckleFix",
+      "after": "Assemble",
+      "cond": {
+        "force": {
+          "eq": 0
+        }
+      },
+      "hint": "golpe.forte.ponta",
+      "priority": 19,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "buckle_fix_all_light",
+      "type": "every",
+      "event": "BuckleFix",
+      "requireNonEmpty": true,
+      "cond": {
+        "force": {
+          "eq": 0
+        }
+      },
+      "hint": "golpe.forte.ponta",
+      "priority": 20,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "perf_no_stitch_repeat",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "StitchRepeat",
+      "max": 0
+    }
+  ]
+}

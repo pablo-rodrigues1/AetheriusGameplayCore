@@ -1,0 +1,159 @@
+{
+  "flow": "C.torch",
+  "simVersion": 5,
+  "description": "Fluxo C — Tocha (forja sem fole, cabo preparado, carvao triturado em po fino, passagem rapida)",
+  "minRealMs": 30000,
+  "physical": {
+    "metal": 0,
+    "zones": 1,
+    "work": 1,
+    "flags": 384,
+    "massG": 1,
+    "charcoal": 20,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "lit",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 0
+      },
+      "hint": "fogo.apagado",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "ignite_before_pass",
+      "type": "before",
+      "a": {
+        "event": "Ignite",
+        "where": {
+          "fire": 0
+        }
+      },
+      "b": "TorchPass",
+      "hint": "fogo.apagado",
+      "priority": 2,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "handle_before_powder",
+      "type": "before",
+      "a": "HandlePrepared",
+      "b": "Powder",
+      "hint": "tocha.cabo",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "powder_grain",
+      "type": "require",
+      "event": "Powder",
+      "cond": {
+        "handlePrepared": {
+          "eq": 1
+        },
+        "grain": {
+          "max": 200
+        }
+      },
+      "perfectCond": {
+        "grain": {
+          "max": 100
+        }
+      },
+      "hint": "tocha.grossa",
+      "priority": 4,
+      "terminal": true
+    },
+    {
+      "id": "not_consumed",
+      "type": "forbid",
+      "event": "TorchConsumed",
+      "max": 0,
+      "hint": "tocha.queimada",
+      "priority": 5,
+      "terminal": true
+    },
+    {
+      "id": "torch_pass_hot",
+      "type": "require",
+      "event": "TorchPass",
+      "after": "Powder",
+      "cond": {
+        "emberMax": {
+          "min": 50
+        }
+      },
+      "hint": "fogo.apagado",
+      "priority": 6,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "torch_pass",
+      "type": "require",
+      "event": "TorchPass",
+      "after": "Powder",
+      "cond": {
+        "ticks": {
+          "min": 1,
+          "max": 40
+        },
+        "emberMax": {
+          "min": 50,
+          "max": 400
+        },
+        "consumed": {
+          "eq": 0
+        }
+      },
+      "perfectCond": {
+        "ticks": {
+          "min": 12,
+          "max": 20
+        },
+        "emberMax": {
+          "min": 200,
+          "max": 360
+        }
+      },
+      "hint": "tocha.queimada",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "torch_made",
+      "type": "require",
+      "event": "TorchPass",
+      "pick": "any",
+      "cond": {
+        "emberMax": {
+          "min": 50
+        },
+        "consumed": {
+          "eq": 0
+        }
+      },
+      "hint": "fogo.apagado",
+      "terminal": true
+    },
+    {
+      "id": "perf_no_bellows",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "BellowsPump",
+      "max": 0
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "flow": "A.pickaxe",
+  "simVersion": 5,
+  "description": "Fluxo A — Picareta de Ferro (ciclo longo de forja, molde Ferramentas, tempera, cabo gratis P15)",
+  "minRealMs": 90000,
+  "economics": {
+    "freeHandle": true
+  },
+  "physical": {
+    "metal": 0,
+    "zones": 3,
+    "work": 12,
+    "flags": 0,
+    "massG": 900,
+    "charcoal": 20,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "lit",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 0
+      },
+      "hint": "fogo.apagado",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "bellows",
+      "type": "before",
+      "a": "BellowsPump",
+      "b": {
+        "event": "MetalHeated",
+        "where": {
+          "fire": 0,
+          "peakT": {
+            "min": 900
+          }
+        }
+      },
+      "hint": "fogo.fraco",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "heat1",
+      "type": "before",
+      "a": {
+        "event": "MetalHeated",
+        "where": {
+          "fire": 0,
+          "peakT": {
+            "min": 900
+          }
+        }
+      },
+      "b": "Strike",
+      "hint": "ferro.frio",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "not_burnt",
+      "type": "forbid",
+      "event": "Burnt",
+      "max": 0,
+      "hint": "metal.queimado",
+      "priority": 5,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cold",
+      "type": "forbid",
+      "event": "ColdStrike",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "ferro.frio",
+      "priority": 6,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "not_cracked",
+      "type": "final",
+      "field": "crack",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "ferro.frio",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cycles",
+      "type": "final",
+      "field": "cycles",
+      "min": 2,
+      "perfectMax": 3,
+      "hint": "ferro.pressa",
+      "priority": 8,
+      "severity": "quality",
+      "demoted": "politica-05-12",
+      "calibration": "v2-05-12"
+    },
+    {
+      "id": "focus",
+      "type": "final",
+      "field": "shapeMin",
+      "min": 900,
+      "perfectMin": 980,
+      "hint": "ponta.difusa",
+      "priority": 9,
+      "terminal": true
+    },
+    {
+      "id": "deform",
+      "type": "final",
+      "field": "deform",
+      "max": 300,
+      "perfectMax": 60,
+      "hint": "golpe.errante",
+      "priority": 10,
+      "terminal": true
+    },
+    {
+      "id": "moldchk",
+      "type": "before",
+      "a": {
+        "event": "MoldCheck",
+        "where": {
+          "mold": 1
+        }
+      },
+      "b": "Quench",
+      "hint": "forma.sem.medida",
+      "priority": 11,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "quenchT",
+      "type": "require",
+      "event": "Quench",
+      "pick": "last",
+      "cond": {
+        "T": {
+          "min": 850,
+          "max": 1100
+        }
+      },
+      "perfectCond": {
+        "T": {
+          "min": 930,
+          "max": 1020
+        }
+      },
+      "hint": "tempera",
+      "priority": 12,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "handle",
+      "type": "before",
+      "a": "Quench",
+      "b": "FitHandle",
+      "hint": "cabo.cedo",
+      "priority": 13,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "handle_cool",
+      "type": "forbid",
+      "event": "HandleScorched",
+      "max": 0,
+      "hint": "cabo.cedo",
+      "priority": 14,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "wedge",
+      "type": "require",
+      "event": "WedgeStrike",
+      "after": "FitHandle",
+      "hint": "cabo.solto",
+      "priority": 15,
+      "terminal": true
+    },
+    {
+      "id": "perf_no_fire_out",
+      "type": "forbid",
+      "severity": "perfect",
+      "event": "FireOut",
+      "where": {
+        "fire": 0
+      },
+      "max": 0
+    },
+    {
+      "id": "perf_strike_sweetspot",
+      "type": "every",
+      "severity": "perfect",
+      "event": "Strike",
+      "where": {
+        "result": 0
+      },
+      "requireNonEmpty": true,
+      "cond": {
+        "T": {
+          "min": 950,
+          "max": 1100
+        }
+      }
+    }
+  ]
+}

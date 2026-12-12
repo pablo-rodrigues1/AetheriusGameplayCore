@@ -1,0 +1,278 @@
+{
+  "flow": "D.jewelry_plain",
+  "simVersion": 5,
+  "description": "Fluxo D — Joia de Prata sem Gema (anel/brinco simples)",
+  "minRealMs": 75000,
+  "physical": {
+    "metal": 1,
+    "zones": 6,
+    "work": 1,
+    "flags": 4,
+    "massG": 30,
+    "charcoal": 20,
+    "salts": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rules": [
+    {
+      "id": "product_mold",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 0
+      },
+      "hint": "fusao.parcial",
+      "terminal": true
+    },
+    {
+      "id": "lit_smelter",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 1
+      },
+      "hint": "fogo.apagado",
+      "priority": 1,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "not_burnt",
+      "type": "forbid",
+      "event": "Burnt",
+      "max": 0,
+      "hint": "metal.queimado",
+      "priority": 3,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_without_mold",
+      "type": "forbid",
+      "event": "PourNoMold",
+      "max": 0,
+      "hint": "molde.ausente",
+      "priority": 4,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "mold_before_pour",
+      "type": "before",
+      "a": {
+        "event": "MoldMove",
+        "where": {
+          "mold": 0,
+          "loc": 4
+        }
+      },
+      "b": {
+        "event": "Pour",
+        "where": {
+          "mold": 0
+        }
+      },
+      "hint": "molde.ausente",
+      "priority": 5,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_pour_partial",
+      "type": "forbid",
+      "event": "PourPartial",
+      "max": 0,
+      "hint": "fusao.parcial",
+      "priority": 6,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "pour_full",
+      "type": "require",
+      "event": "Pour",
+      "where": {
+        "mold": 0
+      },
+      "cond": {
+        "meltFrac": {
+          "eq": 1000
+        }
+      },
+      "hint": "fusao.parcial",
+      "priority": 7,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "demold_ok",
+      "type": "require",
+      "event": "Demold",
+      "cond": {
+        "result": {
+          "eq": 0
+        }
+      },
+      "perfectCond": {
+        "solid": {
+          "eq": 1000
+        },
+        "ticks": {
+          "max": 15
+        }
+      },
+      "hint": "desenforma",
+      "priority": 8,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "lit_forge",
+      "type": "require",
+      "event": "Ignite",
+      "where": {
+        "fire": 0
+      },
+      "hint": "fogo.apagado",
+      "priority": 9,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_quench",
+      "type": "forbid",
+      "event": "Quench",
+      "max": 0,
+      "hint": "joia.agua",
+      "priority": 10,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "no_strong",
+      "type": "forbid",
+      "event": "StrongStrike",
+      "max": 0,
+      "hint": "golpe.errante",
+      "priority": 11,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cold_strikes",
+      "type": "forbid",
+      "event": "ColdStrike",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "ferro.frio",
+      "priority": 12,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "strike_temp",
+      "type": "every",
+      "event": "Strike",
+      "where": {
+        "result": 0
+      },
+      "requireNonEmpty": true,
+      "cond": {
+        "T": {
+          "max": 700
+        }
+      },
+      "perfectCond": {
+        "T": {
+          "min": 500,
+          "max": 600
+        },
+        "force": {
+          "eq": 0
+        }
+      },
+      "hint": "metal.queimado",
+      "priority": 13,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "cycles",
+      "type": "final",
+      "field": "cycles",
+      "min": 1,
+      "max": 2,
+      "hint": "ferro.pressa",
+      "priority": 14,
+      "severity": "quality",
+      "demoted": "politica-05-12",
+      "calibration": "v2-05-12"
+    },
+    {
+      "id": "shape",
+      "type": "final",
+      "field": "shapeMin",
+      "eq": 1000,
+      "hint": "golpe.errante",
+      "priority": 15,
+      "terminal": true
+    },
+    {
+      "id": "deform",
+      "type": "final",
+      "field": "deform",
+      "max": 150,
+      "perfectMax": 0,
+      "hint": "golpe.errante",
+      "priority": 16,
+      "terminal": true
+    },
+    {
+      "id": "not_cracked",
+      "type": "final",
+      "field": "crack",
+      "max": 1,
+      "perfectMax": 0,
+      "hint": "joia.agua",
+      "priority": 17,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "deburred",
+      "type": "final",
+      "field": "deburred",
+      "eq": 1,
+      "hint": "joia.acabamento",
+      "priority": 18,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "polish",
+      "type": "final",
+      "field": "polish",
+      "min": 500,
+      "perfectMin": 950,
+      "hint": "joia.acabamento",
+      "priority": 19,
+      "severity": "quality",
+      "demoted": "politica-05-12"
+    },
+    {
+      "id": "perf_all_light",
+      "type": "every",
+      "severity": "perfect",
+      "event": "Strike",
+      "requireNonEmpty": true,
+      "cond": {
+        "force": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

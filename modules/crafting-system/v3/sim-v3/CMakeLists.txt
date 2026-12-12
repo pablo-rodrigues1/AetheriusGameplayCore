@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.20)
+project(artifice_sim CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+file(GLOB SIM_PROFESSION_SOURCES CONFIGURE_DEPENDS src/*/*.cpp)
+add_library(sim STATIC src/sim.cpp src/ForgeSim.cpp src/sim_c.cpp src/profession.cpp ${SIM_PROFESSION_SOURCES})
+target_include_directories(sim PUBLIC include)
+if(MSVC)
+  # /fp:strict e irrelevante (sem float), mas fica explicito; /W4 e sem excecoes no nucleo.
+  target_compile_options(sim PRIVATE /W4 /fp:strict /permissive- /utf-8)
+else()
+  target_compile_options(sim PRIVATE -Wall -Wextra -fno-exceptions -fno-rtti)
+endif()
+
+enable_testing()
+add_executable(sim_test tests/parity_v3.cpp)
+target_link_libraries(sim_test PRIVATE sim)
+if(MSVC)
+  target_compile_options(sim_test PRIVATE /W3 /permissive- /utf-8 /D_CRT_SECURE_NO_WARNINGS)
+endif()
+add_test(NAME sim_test COMMAND sim_test)
+
+add_executable(tanner_parity tests/tanner/replay.cpp)
+target_link_libraries(tanner_parity PRIVATE sim)
+if(MSVC)
+  target_compile_options(tanner_parity PRIVATE /W4 /permissive- /utf-8)
+endif()
+add_test(NAME tanner_parity COMMAND tanner_parity)
+
+add_executable(tailor_replay ../avaliador-v3/tailor/native/replay.cpp)
+target_link_libraries(tailor_replay PRIVATE sim)
+
+add_executable(cook_parity src/cook/tests/native_replay.cpp)
+target_link_libraries(cook_parity PRIVATE sim)
+if(MSVC)
+  target_compile_definitions(cook_parity PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()

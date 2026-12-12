@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(tailor_replay LANGUAGES CXX)
+add_subdirectory(../../../sim-v3 sim)
+add_executable(tailor_replay replay.cpp)
+target_link_libraries(tailor_replay PRIVATE sim)
+target_compile_features(tailor_replay PRIVATE cxx_std_17)

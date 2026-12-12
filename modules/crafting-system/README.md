@@ -1,5 +1,7 @@
 # Aetherius Crafting System
 
+[Bancadas V3](docs/BANCADAS_V3.md) documenta o executor do servidor, os catálogos e os testes de homologação.
+
 > [!IMPORTANT]
 > O crafting-system é o domínio executor do artesanato do Aetherius. O profession-system continua sendo o governador da carreira e o único owner de profissão escolhida, XP, rank e Vigor Profissional.
 
